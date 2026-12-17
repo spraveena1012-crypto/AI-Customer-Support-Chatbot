@@ -1,0 +1,51 @@
+
+{
+  "company": {
+    "name": "TechNova Solutions",
+    "description": "TechNova Solutions provides software development and technology solutions for businesses.",
+    "email": "support@technova.example",
+    "phone": "+91 9876543210"
+  },
+  "products": [
+    {
+      "name": "Starter Plan",
+      "price": "Rs. 999",
+      "description": "Basic software services for individuals."
+    },
+    {
+      "name": "Professional Plan",
+      "price": "Rs. 2499",
+      "description": "Advanced software services for small businesses."
+    },
+    {
+      "name": "Enterprise Plan",
+      "price": "Rs. 4999",
+      "description": "Complete technology solutions for enterprises."
+    }
+  ],
+  "services": [
+    "Web Development",
+    "Mobile App Development",
+    "Cloud Solutions",
+    "Technical Support"
+  ],
+  "faqs": [
+    {
+      "question": "What payment methods are accepted?",
+      "answer": "UPI, credit cards, debit cards and bank transfers."
+    },
+    {
+      "question": "How can I contact support?",
+      "answer": "Email support@technova.example or call +91 9876543210."
+    },
+    {
+      "question": "How long does delivery take?",
+      "answer": "Delivery timelines depend on the selected service. Contact support for exact timelines."
+    }
+  ],
+  "policies": {
+    "refund": "Refund requests are subject to review. Contact customer support for assistance.",
+    "cancellation": "Cancellation requests must be submitted to customer support.",
+    "delivery": "Delivery timelines vary depending on the selected product or service."
+  }
+}

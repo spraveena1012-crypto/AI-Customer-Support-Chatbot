@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechNova AI Support</title>
+
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f5fa;
+            color: #17233d;
+        }
+
+        .app {
+            max-width: 1100px;
+            height: 92vh;
+            margin: 4vh auto;
+            background: white;
+            border-radius: 18px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 8px 35px #17233d15;
+            overflow: hidden;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 22px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 { margin: 0 0 6px; }
+        header p { margin: 0; color: #cbd5e1; font-size: 13px; }
+
+        .status { color: #86efac; font-size: 13px; }
+
+        .chat {
+            flex: 1;
+            padding: 25px;
+            overflow-y: auto;
+            background: #f8fafc;
+        }
+
+        .message {
+            max-width: 75%;
+            padding: 13px 17px;
+            border-radius: 14px;
+            margin-bottom: 16px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .bot {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-top-left-radius: 3px;
+        }
+
+        .user {
+            background: #3448a5;
+            color: white;
+            margin-left: auto;
+            border-top-right-radius: 3px;
+        }
+
+        .suggestions {
+            padding: 10px 24px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            background: white;
+        }
+
+        .suggestions button {
+            padding: 9px 14px;
+            border: 1px solid #dbe2f0;
+            background: white;
+            color: #3448a5;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .suggestions button:hover {
+            background: #eef2ff;
+        }
+
+        .input-area {
+            display: flex;
+            gap: 12px;
+            padding: 20px 24px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        input {
+            flex: 1;
+            padding: 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            outline: none;
+            font-size: 15px;
+            min-width: 0;
+        }
+
+        input:focus { border-color: #3448a5; }
+
+        .send {
+            background: #3448a5;
+            color: white;
+            border: none;
+            padding: 0 25px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .clear {
+            background: transparent;
+            border: 1px solid #64748b;
+            color: white;
+            padding: 8px 13px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .typing { color: #64748b; font-size: 13px; }
+
+        @media(max-width:600px) {
+            .app {
+                height: 100vh;
+                margin: 0;
+                border-radius: 0;
+            }
+
+            header { padding: 17px; }
+            .chat { padding: 16px; }
+            .message { max-width: 90%; }
+            .input-area { padding: 12px; }
+            .send { padding: 0 17px; }
+            .suggestions { padding: 10px; }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        function App() {
+            const [messages, setMessages] = useState([
+                {
+                    role: "bot",
+                    text: "Hello! Welcome to TechNova Solutions. 👋\n\nI'm your AI support assistant. How can I help you today?"
+                }
+            ]);
+
+            const [input, setInput] = useState("");
+            const [loading, setLoading] = useState(false);
+
+            function sendMessage(text = input) {
+                if (!text.trim() || loading) return;
+
+                setMessages(prev => [
+                    ...prev,
+                    { role: "user", text: text }
+                ]);
+
+                setInput("");
+                setLoading(true);
+
+                // Temporary frontend test response.
+                setTimeout(() => {
+                    setMessages(prev => [
+                        ...prev,
+                        {
+                            role: "bot",
+                            text: "Thank you for your question! Our AI support system is being connected. Please try again shortly."
+                        }
+                    ]);
+                    setLoading(false);
+                }, 1000);
+            }
+
+            function clearChat() {
+                setMessages([
+                    {
+                        role: "bot",
+                        text: "Hello! Welcome back to TechNova Solutions. How can I help you?"
+                    }
+                ]);
+            }
+
+            return (
+                <div className="app">
+
+                    <header>
+                        <div>
+                            <h2>✦ TechNova AI Support</h2>
+                            <p>Customer Support Assistant</p>
+                        </div>
+
+                        <div style={{textAlign:"right"}}>
+                            <div className="status">● Online</div>
+                            <br/>
+                            <button className="clear" onClick={clearChat}>
+                                Clear Chat
+                            </button>
+                        </div>
+                    </header>
+
+                    <main className="chat">
+                        {messages.map((msg, index) => (
+                            <div key={index}
+                                className={`message ${msg.role}`}>
+                                {msg.text}
+                            </div>
+                        ))}
+
+                        {loading && (
+                            <div className="typing">
+                                AI is typing...
+                            </div>
+                        )}
+                    </main>
+
+                    <div className="suggestions">
+                        <button onClick={() => sendMessage("Tell me about your company")}>
+                            Company Info
+                        </button>
+
+                        <button onClick={() => sendMessage("What are your product prices?")}>
+                            Pricing
+                        </button>
+
+                        <button onClick={() => sendMessage("What is your refund policy?")}>
+                            Refund Policy
+                        </button>
+                    </div>
+
+                    <div className="input-area">
+                        <input
+                            value={input}
+                            onChange={e => setInput(e.target.value)}
+                            onKeyDown={e => {
+                                if (e.key === "Enter") sendMessage();
+                            }}
+                            placeholder="Ask anything about TechNova..."
+                        />
+
+                        <button className="send"
+                            onClick={() => sendMessage()}>
+                            Send ➤
+                        </button>
+                    </div>
+
+                </div>
+            );
+        }
+
+        ReactDOM.createRoot(
+            document.getElementById("root")
+        ).render(<App />);
+    </script>
+</body>
+</html>
